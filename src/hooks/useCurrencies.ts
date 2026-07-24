@@ -1,0 +1,5 @@
+import{useEffect,useState}from'react';
+export type Currency={name:string;price:number};
+const fallback:Currency[]=[{name:'دلار',price:1463000},{name:'یورو',price:1713700},{name:'درهم امارات',price:398800},{name:'پوند انگلیس',price:1979000},{name:'یوان چین',price:209700},{name:'لیر ترکیه',price:34000}];
+const parsePrice=(value:unknown)=>{const match=String(value??'').match(/[\d,]+/);return Number((match?.[0]||'0').replaceAll(',',''))};
+export function useCurrencies(){const[data,setData]=useState<Currency[]>(fallback),[loading,setLoading]=useState(true),[error,setError]=useState(false);useEffect(()=>{const controller=new AbortController();const load=async()=>{try{const response=await fetch('/api/currencies',{signal:controller.signal});if(!response.ok)throw Error('api');const json=await response.json();if(Array.isArray(json.currencies)&&json.currencies.length)setData(json.currencies)}catch(e){if((e as Error).name!=='AbortError')setError(true)}finally{if(!controller.signal.aborted)setLoading(false)}};void load();return()=>{controller.abort()}},[]);return{data,loading,error}}

@@ -1,0 +1,3 @@
+import type{Metadata}from'next';import'aos/dist/aos.css';import'../src/style.css';import'../src/components.css';import'../src/features.css';import'../src/chat.css';import'../src/trade-news.css';import'../src/social-v2.css';import'../src/landing-effects.css';import'../src/ui-polish.css';import'../src/ui-fixes.css';import'../src/final-tweaks.css';import'../src/card-counter-fixes.css';
+export const metadata:Metadata={title:'اوکلیرنس | بازرگانی و ترخیص کالا',description:'خدمات بازرگانی، ترخیص کالا و محاسبه آنلاین هزینه‌های گمرکی'};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="fa" dir="rtl"><body>{children}</body></html>}

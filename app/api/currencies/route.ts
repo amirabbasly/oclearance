@@ -1,0 +1,4 @@
+import{NextResponse}from'next/server';
+const SOURCE='https://api.codebazan.ir/arz/?type=arz';
+const parsePrice=(value:unknown)=>{const match=String(value??'').match(/[\d,]+/);return Number((match?.[0]||'0').replaceAll(',',''))};
+export async function GET(){try{const response=await fetch(SOURCE,{next:{revalidate:300}});if(!response.ok)throw new Error(`upstream ${response.status}`);const json=await response.json();const currencies=(json?.Result||[]).map((x:any)=>({name:String(x.name||'').trim(),price:parsePrice(x.price),change:String(x.change||''),low:String(x.low||''),high:String(x.High||''),update:String(x.update||'')})).filter((x:any)=>x.name&&x.price>0);return NextResponse.json({ok:true,currencies},{headers:{'Cache-Control':'public, s-maxage=300, stale-while-revalidate=600'}})}catch(error){console.error('Currency API error:',error);return NextResponse.json({ok:false,error:'دریافت نرخ ارز امکان‌پذیر نیست.'},{status:502})}}

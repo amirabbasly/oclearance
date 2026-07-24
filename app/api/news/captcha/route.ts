@@ -1,0 +1,2 @@
+import{createHmac,randomInt}from'crypto';import{NextResponse}from'next/server';
+export async function GET(){const a=randomInt(2,10),b=randomInt(1,10),expires=Date.now()+5*60_000,payload=`${a}:${b}:${expires}`,secret=process.env.CAPTCHA_SECRET||'dev-only-change-me',signature=createHmac('sha256',secret).update(payload).digest('hex');return NextResponse.json({question:`${a} + ${b} = ؟`,token:Buffer.from(`${payload}:${signature}`).toString('base64url')})}

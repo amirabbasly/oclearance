@@ -1,0 +1,2 @@
+import{Link}from'react-router-dom';import PageHero from'../components/PageHero';import Footer from'../components/Footer';import CurrencyBoard from'../components/CurrencyBoard';import{calculators}from'../data/calculators';
+export default function Calculators(){return <><PageHero title="محاسبه‌گر هزینه‌های گمرکی"/><main><div className="calculator-grid">{calculators.map(x=><Link to={`/calculators/${x.slug}`}><x.icon/><h3>{x.title}</h3><p>محاسبه آنلاین و برآورد سریع بر اساس نرخ روز ارز</p></Link>)}</div><CurrencyBoard/></main><Footer/></>}

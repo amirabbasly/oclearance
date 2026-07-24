@@ -1,0 +1,156 @@
+/* Component image slots: keep src empty until real project assets are supplied. */
+.runtime-error {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #f8fafc;
+  padding: 24px;
+}
+.runtime-error p {
+  direction: ltr;
+  color: #b91c1c;
+  max-width: 700px;
+}
+.hero {
+  background: linear-gradient(90deg, #082d53, #06284d);
+  position: relative;
+  overflow: hidden;
+}
+.hero > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.62;
+}
+.hero > .hero-copy {
+  position: relative;
+  z-index: 1;
+}
+.services article > img {
+  display: block;
+  width: 100%;
+  height: 126px;
+  object-fit: cover;
+  border-radius: 7px;
+  background: #eef1f4;
+}
+.cta {
+  padding: 20px 45px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+}
+.cta > img {
+  width: 43%;
+  height: 180px;
+  object-fit: contain;
+  background: #ffffff08;
+}
+.truck {
+  display: none;
+}
+.pagehero {
+  padding: 0;
+  background: linear-gradient(90deg, #031d38, #062e5c);
+  position: relative;
+  overflow: hidden;
+}
+.pagehero > img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+.pagehero > div {
+  position: relative;
+  z-index: 1;
+  max-width: 1140px;
+  margin: auto;
+  padding: 58px 25px;
+}
+.about > img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #eef1f4;
+}
+.postpic {
+  background: #eef1f4;
+  overflow: hidden;
+}
+.postpic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.post-card p {
+  font-size: 12px;
+  color: #777;
+}
+.map img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.single-post {
+  max-width: 850px;
+  margin: auto;
+}
+.single-post > img {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+  background: #eef1f4;
+  border-radius: 10px;
+}
+.single-post p {
+  font-size: 15px;
+  line-height: 2.3;
+  color: #4b5563;
+}
+.post-meta {
+  display: flex;
+  gap: 25px;
+  margin-top: 20px;
+  color: #777;
+}
+.post-meta span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.post-meta svg {
+  width: 17px;
+  color: var(--g);
+}
+.post-meta b {
+  color: var(--g);
+}
+.notfound {
+  text-align: center;
+  min-height: 420px;
+}
+.empty {
+  text-align: center;
+  padding: 60px;
+  color: #777;
+}
+@media (max-width: 800px) {
+  .cta {
+    display: block;
+  }
+  .cta > img {
+    display: none;
+  }
+  .pagehero > div {
+    padding-top: 40px;
+  }
+  .single-post > img {
+    height: 240px;
+  }
+}
